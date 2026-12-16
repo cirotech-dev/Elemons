@@ -88,6 +88,7 @@ svg.mon.pic{overflow:hidden}
 .side.cur{box-shadow:0 0 0 2px #ffd23f88}
 .pbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);gap:8px}
 .pbar b{color:var(--ink);font:400 17px 'Lilita One',sans-serif;letter-spacing:.3px}
+.pbar .cnt{text-align:right}.pbar .tot{color:var(--ink);font-weight:800}
 .pbar .who{display:flex;flex-direction:column;gap:1px;line-height:1.15}
 .pbar .who small{font-size:11.5px;font-weight:800;color:var(--mut)}
 .pbar .who i{font-style:normal}
@@ -281,9 +282,9 @@ pt: {
 stBtn:'Estatísticas', stTitle:'Estatísticas', stLocal:'Contam as partidas contra a CPU e online jogadas neste aparelho.', stGames:'partidas', stWins:'vitórias', stLosses:'derrotas', stDraws:'empates', stRate:'aproveitamento', stBestStreak:'maior sequência', stStreak:'sequência atual', stKO:'nocautes dados', stLost:'Elemons perdidos', stBest:'maior dano', stAvgTurns:'turnos por partida', stByMode:'Por modo', stW:'V', stL:'D', stD:'E', stPvp:(g, a, b, d) => `2 jogadores no mesmo aparelho: ${g} partidas (Jogador 1 venceu ${a}, Jogador 2 venceu ${b}, ${d} empates).`, stCards:'Elemons mais usados', stAtks:'Ataques mais usados', stEns:'Energias mais ligadas', stEls:'Elementos mais jogados', stTimes:n => `${n}×`, stNone:'Ainda sem dados.',
   achNew:'CONQUISTA DESBLOQUEADA', achTitle:'Conquistas', achCount:(n, t) => `${n} de ${t} desbloqueadas.`, achLocal:'Ficam guardadas neste aparelho e valem contra a CPU e no online.', achBtn:(n, t) => `Conquistas ${n}/${t}`,
   langSnd:'Idioma e som', sndOn:'Som ligado', sndOff:'Som desligado',
-  deckInfo:'Cada baralho: 10 cartas de cada um dos 2 elementos (4 Base, 3 Super, 2 Mega, 1 Hiper), 1 UltraElemon e 26 energias.',
+  deckInfo:'Cada baralho: 11 cartas de cada um dos 2 elementos (5 Base, 3 Super, 2 Mega, 1 Hiper), 1 UltraElemon e 26 energias.',
   passInfo:' No modo 2 jogadores, passe o aparelho a cada turno.',
-  deck:'Baralho', hand:'Mão', disc:'Descarte', history:'Histórico', rules:'Regras',
+  deck:'Baralho', hand:'Mão', disc:'Descarte', field:'Campo', total:'Total', history:'Histórico', rules:'Regras',
   activeSlot:'Ativo', benchSlot:'Banco', emptyHand:'Mão vazia', turn:'Turno', setup:'Preparação',
   turnOf:(n, y) => y ? 'Sua vez' : `Vez de ${n}`, enAvail:'Energia disponível', enUsed:'Energia usada',
   quit:'Sair', endTurn:'Encerrar turno', over:'Fim de jogo.', thinking:'A CPU está pensando…', wait:'Aguarde…',
@@ -389,9 +390,9 @@ en: {
 stBtn:'Statistics', stTitle:'Statistics', stLocal:'Counts matches against the CPU and online played on this device.', stGames:'matches', stWins:'wins', stLosses:'losses', stDraws:'draws', stRate:'win rate', stBestStreak:'best streak', stStreak:'current streak', stKO:'knockouts dealt', stLost:'Elemons lost', stBest:'biggest hit', stAvgTurns:'turns per match', stByMode:'By mode', stW:'W', stL:'L', stD:'D', stPvp:(g, a, b, d) => `2 players on one device: ${g} matches (Player 1 won ${a}, Player 2 won ${b}, ${d} draws).`, stCards:'Most used Elemons', stAtks:'Most used attacks', stEns:'Most attached energy', stEls:'Most played elements', stTimes:n => `${n}×`, stNone:'No data yet.',
   achNew:'ACHIEVEMENT UNLOCKED', achTitle:'Achievements', achCount:(n, t) => `${n} of ${t} unlocked.`, achLocal:'Saved on this device; they count against the CPU and online.', achBtn:(n, t) => `Achievements ${n}/${t}`,
   langSnd:'Language and sound', sndOn:'Sound on', sndOff:'Sound off',
-  deckInfo:'Each deck: 10 cards of each of its 2 elements (4 Base, 3 Super, 2 Mega, 1 Hiper), 1 UltraElemon and 26 energy cards.',
+  deckInfo:'Each deck: 11 cards of each of its 2 elements (5 Base, 3 Super, 2 Mega, 1 Hiper), 1 UltraElemon and 26 energy cards.',
   passInfo:' In 2-player mode, pass the device each turn.',
-  deck:'Deck', hand:'Hand', disc:'Discard', history:'Log', rules:'Rules',
+  deck:'Deck', hand:'Hand', disc:'Discard', field:'Field', total:'Total', history:'Log', rules:'Rules',
   activeSlot:'Active', benchSlot:'Bench', emptyHand:'Empty hand', turn:'Turn', setup:'Setup',
   turnOf:(n, y) => y ? 'Your move' : `${n} to move`, enAvail:'Energy available', enUsed:'Energy used',
   quit:'Quit', endTurn:'End turn', over:'Game over.', thinking:'The CPU is thinking…', wait:'Please wait…',
@@ -497,9 +498,9 @@ es: {
 stBtn:'Estadísticas', stTitle:'Estadísticas', stLocal:'Cuentan las partidas contra la CPU y en línea jugadas en este dispositivo.', stGames:'partidas', stWins:'victorias', stLosses:'derrotas', stDraws:'empates', stRate:'efectividad', stBestStreak:'mejor racha', stStreak:'racha actual', stKO:'nocauts dados', stLost:'Elemons perdidos', stBest:'mayor daño', stAvgTurns:'turnos por partida', stByMode:'Por modo', stW:'V', stL:'D', stD:'E', stPvp:(g, a, b, d) => `2 jugadores en un dispositivo: ${g} partidas (Jugador 1 ganó ${a}, Jugador 2 ganó ${b}, ${d} empates).`, stCards:'Elemons más usados', stAtks:'Ataques más usados', stEns:'Energías más unidas', stEls:'Elementos más jugados', stTimes:n => `${n}×`, stNone:'Aún no hay datos.',
   achNew:'LOGRO DESBLOQUEADO', achTitle:'Logros', achCount:(n, t) => `${n} de ${t} desbloqueados.`, achLocal:'Se guardan en este dispositivo y cuentan contra la CPU y en línea.', achBtn:(n, t) => `Logros ${n}/${t}`,
   langSnd:'Idioma y sonido', sndOn:'Sonido activado', sndOff:'Sonido desactivado',
-  deckInfo:'Cada mazo: 10 cartas de cada uno de sus 2 elementos (4 Base, 3 Super, 2 Mega, 1 Hiper), 1 UltraElemon y 26 energías.',
+  deckInfo:'Cada mazo: 11 cartas de cada uno de sus 2 elementos (5 Base, 3 Super, 2 Mega, 1 Hiper), 1 UltraElemon y 26 energías.',
   passInfo:' En el modo 2 jugadores, pasa el dispositivo cada turno.',
-  deck:'Mazo', hand:'Mano', disc:'Descarte', history:'Historial', rules:'Reglas',
+  deck:'Mazo', hand:'Mano', disc:'Descarte', field:'Campo', total:'Total', history:'Historial', rules:'Reglas',
   activeSlot:'Activo', benchSlot:'Banca', emptyHand:'Mano vacía', turn:'Turno', setup:'Preparación',
   turnOf:(n, y) => y ? 'Te toca' : `Le toca a ${n}`, enAvail:'Energía disponible', enUsed:'Energía usada',
   quit:'Salir', endTurn:'Terminar turno', over:'Fin del juego.', thinking:'La CPU está pensando…', wait:'Espera…',
@@ -937,7 +938,7 @@ const mkEn = el => ({uid:++uidN, k:'en', el});
 const shuffle = a => { for (let i = a.length-1; i > 0; i--) { const j = Math.random()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; };
 function buildDeck(els) {
   const d = [];
-  els.forEach(el => { [4,3,2,1].forEach((n,s) => { for (let i = 0; i < n; i++) d.push(mkMon(el+s)); }); for (let i = 0; i < 11; i++) d.push(mkEn(el)); });
+  els.forEach(el => { [5,3,2,1].forEach((n,s) => { for (let i = 0; i < n; i++) d.push(mkMon(el+s)); }); for (let i = 0; i < 11; i++) d.push(mkEn(el)); });
   ELS.filter(x => !els.includes(x)).forEach(x => d.push(mkEn(x)));
   const nrm = d.filter(c => c.k === 'en' && c.el === 'normal');
   nrm.slice(0, Math.floor(nrm.length / 2)).forEach(c => c.x = 2);
@@ -1477,7 +1478,8 @@ function isTarget(pi, i, slot) {
 }
 function sideHTML(pi, top) {
   const P = G.P[pi], hide = G.mode === 'online' && G.phase === 'setup' && pi !== ME();
-  const bar = `<div class="pbar"><span class="who"><b>${pname(pi)}</b><small>${P.els.map(e => `<i style="color:${TC[e]}">${elName(e)}</i>`).join(' + ')}</small></span><span class="cnt">${T('deck')} ${P.deck.length} · ${T('hand')} ${P.hand.length} · ${T('disc')} ${P.disc.length}</span></div>`;
+  const fld = [P.active, ...P.bench].reduce((t, m) => t + (m ? 1 + m.under.length + m.en.length : 0), 0);
+  const bar = `<div class="pbar"><span class="who"><b>${pname(pi)}</b><small>${P.els.map(e => `<i style="color:${TC[e]}">${elName(e)}</i>`).join(' + ')}</small></span><span class="cnt">${T('deck')} ${P.deck.length} · ${T('hand')} ${P.hand.length} · ${T('disc')} ${P.disc.length} · ${T('field')} ${fld} · <span class="tot">${T('total')} ${P.deck.length + P.hand.length + P.disc.length + fld}</span></span></div>`;
   const slots = [null, null, null, null];
   if (!hide) P.bench.forEach((m, k) => { let s = m.slot; if (!(s >= 0 && s < 4) || slots[s]) { s = slots.findIndex(x => !x); m.slot = s; } slots[s] = [m, k]; });
   const bench = `<div class="bench">${slots.map((x, s) => x ? pm(x[0], pi, x[1], false) : pm(null, pi, -100 - s, false)).join('')}</div>`;
