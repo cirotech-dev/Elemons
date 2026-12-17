@@ -316,6 +316,7 @@ stBtn:'Estatísticas', stTitle:'Estatísticas', stLocal:'Contam as partidas cont
   rulesList:[
     '<b>Objetivo:</b> derrotar todos os Elemons do oponente em campo (ativo e banco).',
     '<b>Campo:</b> 1 Elemon ativo e até 4 no banco. Só o ativo ataca e recebe ataques.',
+    '<b>Mão inicial:</b> 7 cartas. As duas primeiras são sempre 1 Elemon Base de cada um dos seus 2 elementos; as outras 5 vêm do monte embaralhado.',
     '<b>Seu turno:</b> compre 1 carta; coloque cartas Base no banco; evolua; ligue <b>1 energia</b> por turno em qualquer Elemon seu; troque o ativo por um do banco uma vez, descartando 1 energia do ativo à sua escolha; e ataque, o que encerra o turno.',
     '<b>Descarte:</b> 1 vez por turno, você pode descartar 2 cartas da mão para comprar 1 do monte. Não vale no primeiro turno da partida nem com o monte vazio.',
     '<b>Derrotado:</b> o Elemon vai para o descarte junto com as energias dele, e você escolhe quem do banco vai para a batalha (se só houver um, ele entra sozinho).',
@@ -424,6 +425,7 @@ stBtn:'Statistics', stTitle:'Statistics', stLocal:'Counts matches against the CP
   rulesList:[
     "<b>Goal:</b> defeat all of the opponent's Elemons in play (active and bench).",
     '<b>Field:</b> 1 active Elemon and up to 4 on the bench. Only the active one attacks and gets attacked.',
+    '<b>Starting hand:</b> 7 cards. The first two are always 1 Base Elemon of each of your 2 elements; the other 5 come from the shuffled deck.',
     '<b>Your turn:</b> draw 1 card; put Base cards on the bench; evolve; attach <b>1 energy</b> per turn to any of your Elemons; swap your active with a benched one once, discarding 1 energy of your choice from the active; then attack, which ends your turn.',
     '<b>Discard:</b> once per turn, you may discard 2 cards from your hand to draw 1 from the deck. Not on the first turn of the match or with an empty deck.',
     '<b>Defeated:</b> the Elemon goes to the discard pile with its energy, and you choose which benched Elemon goes into battle (if there is only one, it goes in automatically).',
@@ -532,6 +534,7 @@ stBtn:'Estadísticas', stTitle:'Estadísticas', stLocal:'Cuentan las partidas co
   rulesList:[
     '<b>Objetivo:</b> derrotar a todos los Elemons del oponente en juego (activo y banca).',
     '<b>Campo:</b> 1 Elemon activo y hasta 4 en la banca. Solo el activo ataca y recibe ataques.',
+    '<b>Mano inicial:</b> 7 cartas. Las dos primeras son siempre 1 Elemon Base de cada uno de tus 2 elementos; las otras 5 vienen del mazo barajado.',
     '<b>Tu turno:</b> roba 1 carta; pon cartas Base en la banca; evoluciona; une <b>1 energía</b> por turno a cualquiera de tus Elemons; cambia tu activo por uno de la banca una vez, descartando 1 energía del activo a tu elección; y ataca, lo que termina tu turno.',
     '<b>Descarte:</b> una vez por turno, puedes descartar 2 cartas de la mano para robar 1 del mazo. No vale en el primer turno de la partida ni con el mazo vacío.',
     '<b>Derrotado:</b> el Elemon va al descarte con sus energías, y tú eliges quién de la banca va a la batalla (si solo hay uno, entra solo).',
@@ -949,11 +952,12 @@ function buildDeck(els) {
 }
 const isBase = c => c && c.k === 'mon' && DEFS[c.id].s === 0;
 function deal(P) {
-  for (let t = 0; t < 30; t++) {
-    for (let i = 0; i < 7; i++) P.hand.push(P.deck.pop());
-    if (P.hand.filter(isBase).length >= 2) return;
-    P.deck.push(...P.hand.splice(0)); shuffle(P.deck);
-  }
+  // mão inicial: 1 Base de cada elemento do jogador (sem sorteio de quais), depois 5 cartas do monte como sempre
+  P.els.forEach(el => {
+    const k = P.deck.findIndex(c => c.k === 'mon' && c.id === el + '0');
+    if (k >= 0) P.hand.push(P.deck.splice(k, 1)[0]);
+  });
+  while (P.hand.length < 7 && P.deck.length) P.hand.push(P.deck.pop());
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const cur = () => G.P[G.cur], opp = () => G.P[1-G.cur];
