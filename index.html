@@ -1013,14 +1013,14 @@ function newGame(on) {
   G = {mode:on ? 'online' : M.mode, role:on ? 'host' : null, me:0, oppName:on ? NET.oppName() : '',
        P:[0,1].map(i => ({nk:on ? '' : nks[i], els:[...els[i]], cpu:!on && M.mode === 'cpu' && i === 1, lvl:OPT.diff,
          deck:buildDeck(els[i]), hand:[], active:null, bench:[], disc:[]})),
-       cur:0, turn:0, phase:'setup', sel:-1, enUsed:false, retreated:false, log:[], pass:false, busy:false, fx:null, thinkMs:0, idle:0,
+       cur:0, turn:0, ft:[0, 0], phase:'setup', sel:-1, enUsed:false, retreated:false, log:[], pass:false, busy:false, fx:null, thinkMs:0, idle:0,
        ready:[false, false], evq:[], fxq:null, wait:false, acg:[], mid:Math.random().toString(36).slice(2, 8)};
   if (window.__AUTO && !on) { G.P[0].cpu = true; G.P[0].lvl = window.__L0 || 'medio'; G.P[1].lvl = window.__L1 || 'medio'; }
   G.P.forEach(deal);
   const drawn = on ? on.random : OPT.elmode !== 'pick' ? [true, true] : M.rnd;
   G.P.forEach((P, i) => { if (drawn[i]) log('lgDraw', {p:i}, {el:P.els[0]}, {el:P.els[1]}); });
   log('lgSetup');
-  [0, 1].forEach(pi => achEv(pi, 'start', {mode:G.mode, diff:G.P[1].lvl, els:G.P[pi].els, rnd:!!drawn[pi]}));
+  [0, 1].forEach(pi => achEv(pi, 'start', {mode:G.mode, diff:G.P[1].lvl, els:G.P[pi].els, rnd:!!drawn[pi], oels:G.P[1-pi].els, orn:!!drawn[1-pi]}));
   if (on) { render(); return; }
   beginSetup();
 }
@@ -1045,9 +1045,12 @@ function setupReady(pi) {
 function startTurn() {
   G.turn++; G.enUsed = false; G.retreated = false; G.discarded = false; G.sel = -1;
   const P = cur();
+  if (!G.ft) G.ft = [0, 0];
+  if (!G.ft[G.cur]) G.ft[G.cur] = G.turn;
   const drew = P.deck.length ? (P.hand.push(P.deck.pop()), true) : false;
   log('lgTurn', G.turn, {p:G.cur}, drew);
   G.phase = P.active ? 'play' : 'promote';
+  if (G.turn === G.ft[G.cur] && P.active && 1 + P.bench.length >= 5) achEv(G.cur, 'full');
   if (G.phase === 'promote' && !P.cpu) { if (P.bench.length === 1) promote(G.cur, 0); else G.askPromote = true; }
   if (G.mode === 'pvp') G.pass = true;
   snd('turno');
@@ -1077,6 +1080,7 @@ function placeBase(pi, hi, slot) {
   const P = G.P[pi], c = P.hand.splice(hi, 1)[0];
   const m = {uid:c.uid, id:c.id, card:c, under:[], en:[], dmg:0, t:G.turn, ev:-1};
   if (!P.active) P.active = m; else { m.slot = freeSlot(P, slot); P.bench.push(m); if (P.bench.length === 4) achEv(pi, 'bench4'); }
+  if (G.phase === 'play' && G.ft && G.turn === G.ft[pi] && 1 + P.bench.length >= 5) achEv(pi, 'full');
   log('lgPlace', {p:pi}, {m:c.id}, P.active === m);
   achEv(pi, 'card', {id:c.id});
   G.sel = -1; snd('carta');
@@ -1127,6 +1131,7 @@ function retreat(pi, bi, el) {
 const canDiscard = P => G.phase === 'play' && G.turn > 1 && !G.discarded && P.deck.length > 0 && P.hand.length >= 2;
 function discard2(pi, u1, u2) {
   const P = G.P[pi];
+  achEv(pi, 'disc');
   for (const u of [u1, u2]) { const k = P.hand.findIndex(c => c.uid === u); P.disc.push(P.hand.splice(k, 1)[0]); }
   P.hand.push(P.deck.pop()); G.discarded = true;
   log('lgDisc', {p:pi}); snd('carta');
@@ -1725,6 +1730,12 @@ const ACHS = [
     ['Só faltou o pote de ouro no fim.','All that is missing is the pot of gold.','Solo faltó el caldero de oro al final.']],
   ['zebra','g',['A Zebra','Against All Odds','Contra Todo Pronóstico'],['Nocauteie um Elemon de estágio mais avançado e de elemento forte contra o seu, com pelo menos 2 energias e ao menos 1 do próprio elemento, e vença a partida.','Knock out an Elemon of a higher stage whose element is strong against yours, with at least 2 energies and at least 1 of its own element, and win the match.','Noquea a un Elemon de etapa más avanzada y de elemento fuerte contra el tuyo, con al menos 2 energías y al menos 1 de su propio elemento, y gana la partida.'],
     ['Ninguém apostava em você. Ninguém.','Nobody bet on you. Nobody.','Nadie apostaba por ti. Nadie.']],
+  ['descarte','b',['Rei do Descarte','Discard King','Rey del Descarte'],['Use o Descarte 3 vezes na mesma partida.','Use the Discard 3 times in the same match.','Usa el Descarte 3 veces en la misma partida.'],
+    ['Quem não serve, vai pro lixo. Sem dó.','What does not help goes in the bin. No mercy.','Lo que no sirve va a la basura. Sin piedad.']],
+  ['espelhado','s',['Jogo Espelhado','Mirror Match','Juego Espejo'],['Comece uma partida em que os dois jogadores sortearam exatamente os mesmos 2 elementos.','Start a match in which both players drew exactly the same 2 elements.','Empieza una partida en la que ambos jugadores sortearon exactamente los mismos 2 elementos.'],
+    ['Quem tem mais sorte? Quem joga melhor!','Who is luckier? Whoever plays better!','¿Quién tiene más suerte? ¡Quien juegue mejor!']],
+  ['casacheia','g',['Casa Cheia','Full House','Casa Llena'],['Tenha 5 Elemons em jogo (1 ativo e 4 no banco) no seu primeiro turno jogável.','Have 5 Elemons in play (1 active and 4 on the bench) on your first playable turn.','Ten 5 Elemons en juego (1 activo y 4 en la banca) en tu primer turno jugable.'],
+    ['Aqui ninguém fica de fora.','Nobody is left out here.','Aquí nadie se queda fuera.']],
   ['onepunch','g',['One Punch Mon','One Punch Mon','One Punch Mon'],['Vença com um único Elemon derrotando todos os adversários, cada um com um golpe só.','Win with a single Elemon defeating every opponent, each with just one hit.','Gana con un solo Elemon derrotando a todos los rivales, cada uno de un solo golpe.'],
     ['Saitama ficaria orgulhoso.','Saitama would be proud.','Saitama estaría orgulloso.']],
   ['platina','g',['Platina Elemental','Elemental Platinum','Platino Elemental'],['Desbloqueie todas as outras conquistas.','Unlock every other achievement.','Desbloquea todos los demás logros.']]
@@ -1772,6 +1783,8 @@ const ACH = (() => {
     if (type === 'start') {
       m = {mode:d.mode, diff:d.diff, rnd:!!d.rnd, koBy:{}, allOne:true, els:Array.isArray(d.els) ? d.els.filter(e => ELS.includes(e)) : [], first:null, lost:0, x2ko:false, ultra:false, koUltra:false, lastNormon:false, giant:false, zebra:false};
       if (d.mode === 'online') unlock('onplay');
+      m.disc = 0;
+      if (d.rnd && d.orn && Array.isArray(d.oels) && m.els.length === 2 && d.oels.length === 2 && m.els.every(e => d.oels.includes(e))) unlock('espelhado');
       m.els.forEach(e => inc(D.st.els, e)); save();
       return;
     }
@@ -1804,6 +1817,8 @@ const ACH = (() => {
       }
     } else if (type === 'lost') { D.st.lost++; save(); m.lost++; if (!m.first) m.first = 'opp'; }
     else if (type === 'bench4') unlock('banco');
+    else if (type === 'disc') { m.disc = (m.disc || 0) + 1; if (m.disc >= 3) unlock('descarte'); }
+    else if (type === 'full') unlock('casacheia');
     else if (type === 'dbl') unlock('pata2');
     else if (type === 'end') {
       const s = D.s, easy = m.mode === 'cpu' && m.diff === 'facil', st = D.st, ri = {win:0, lose:1, draw:2}[d.res];
@@ -1882,7 +1897,7 @@ function achEv(pi, type, d) {
   if (pi === G.me) ACH.ev(type, d);
   else G.acg.push([type, d]);
 }
-const ACH_TYPES = ['start', 'evo', 'hit', 'lost', 'bench4', 'dbl', 'end', 'card', 'en'];
+const ACH_TYPES = ['start', 'evo', 'hit', 'lost', 'bench4', 'dbl', 'end', 'card', 'en', 'disc', 'full'];
 
 /* ---------- Online: sala em tempo real do Claude ----------
    Quem cria a sala é o anfitrião: o jogo roda no aparelho dele, que confere cada jogada.
@@ -2516,7 +2531,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target && e.target.id === 'codein') H.join();
   if (e.key === 'Enter' && e.target && e.target.id === 'wcodein') H.wjoin();
 });
-window.__G = () => G; window.__stars = stars; window.__NET = NET; window.__R = () => render(); window.__M = M; window.__SFX = SFX; window.__act = act; window.__NET = NET;
+window.__G = () => G; window.__achEv = achEv; window.__stars = stars; window.__NET = NET; window.__R = () => render(); window.__M = M; window.__SFX = SFX; window.__act = act; window.__NET = NET;
 renderMenu();
 }
 </script>
