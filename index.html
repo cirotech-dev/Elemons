@@ -333,7 +333,7 @@ stBtn:'Estatísticas', stTitle:'Estatísticas', stLocal:'Contam as partidas cont
     '<b>UltraElemon:</b> único, evolui de qualquer Hiper e só pode existir um em campo. Tem 4 ataques: um básico e três elementais pagos com energias de tipos diferentes (2, 3 ou 5 tipos), que dão dano dobrado em todos. Não tem fraqueza.',
     '<b>Ataques:</b> todo Elemon tem 2 (o UltraElemon tem 4). Os Base têm um ataque básico (qualquer energia, nunca dobra) e um elemental. Evoluções só têm ataques elementais. <b>Só ataques elementais dão dano dobrado.</b>',
     '<b>Energias:</b> qualquer Elemon recebe qualquer energia; o tipo só importa para pagar o custo. A linha Normon paga tudo com qualquer energia.',
-    '<b>Energia Normal Dupla:</b> uma carta que vale 2 energias Normais. Ela substitui metade das cartas de energia Normal do baralho.',
+    '<b>Energia Normal Dupla:</b> uma carta que vale 2 energias Normais. Cura e recuada gastam só 1 energia por vez (a carta fica com 1). Ela substitui metade das cartas de energia Normal do baralho; sem o Normon no baralho, a única energia Normal é a Dupla.',
     'Quem começa não ataca no primeiro turno.'],
   lgSetup:'Preparação: cada jogador escolhe seu Elemon ativo e o banco.',
   lgStarts:(n, y) => `Sorteio: ${n} começa (não pode atacar no 1º turno).`,
@@ -344,7 +344,7 @@ stBtn:'Estatísticas', stTitle:'Estatísticas', stLocal:'Contam as partidas cont
   lgAtk:(a, k, dmg, kind, def, el) => `${a} usou ${k}: ${dmg} de dano${kind === 'x2' ? ` — dano dobrado (${def} é fraco contra ${el})!` : kind === 'bw' ? ' (ataque básico: não dobra)' : ''}`,
   lgKO:(m, n, y) => y ? `Seu ${m} foi derrotado!` : `${m} de ${n} foi derrotado!`,
   lgWin:(n, y) => `${n} derrotou todos os Elemons do oponente e venceu!`,
-  dblName:'Normal Dupla', dblFull:'Energia Normal Dupla', dblDesc:'Vale 2 energias Normais numa carta só. Paga custos de Normal ou de "qualquer". Se for descartada, as 2 energias saem juntas.',
+  dblName:'Normal Dupla', dblFull:'Energia Normal Dupla', dblDesc:'Vale 2 energias Normais numa carta só. Paga custos de Normal ou de "qualquer". Cura e recuada gastam 1 energia por vez: a carta vira 1 energia Normal e fica em campo.',
   promoteTitle:'Seu ativo foi derrotado!', promoteAsk:'Quem vai para a batalha? As energias vão junto.', sendBattle:'Para a batalha',
   draw:'Empate', stallText:'Os baralhos acabaram e ninguém conseguia mais atacar. Vence quem tem mais vida somada em campo.',
   discBtn:'Descartar', discTitle:'Descartar 2 cartas', discAsk:'Escolha 2 cartas da mão para descartar. Você compra 1 carta do monte. Vale 1 vez por turno.', discDo:'Descartar e comprar', discPick:n => `Escolhidas: ${n} de 2`,
@@ -444,7 +444,7 @@ stBtn:'Statistics', stTitle:'Statistics', stLocal:'Counts matches against the CP
     '<b>UltraElemon:</b> unique, evolves from any Hiper, and only one can be in play. It has 4 attacks: one basic and three elemental ones paid with energies of different types (2, 3 or 5 types), which deal double damage to everyone. It has no weakness.',
     '<b>Attacks:</b> every Elemon has 2 (UltraElemon has 4). Base forms have a basic attack (any energy, never doubles) and an elemental one. Evolved forms only have elemental attacks. <b>Only elemental attacks deal double damage.</b>',
     '<b>Energy:</b> any Elemon can hold any energy; the type only matters to pay costs. The Normon line pays everything with any energy.',
-    '<b>Double Normal Energy:</b> one card worth 2 Normal energies. It replaces half of the Normal energy cards in the deck.',
+    '<b>Double Normal Energy:</b> one card worth 2 Normal energies. Heal and retreat spend only 1 energy at a time (the card keeps 1). It replaces half of the Normal energy cards in the deck; without Normon in your deck, the single Normal energy is the Double one.',
     "Whoever goes first can't attack on the first turn."],
   lgSetup:'Setup: each player picks an active Elemon and a bench.',
   lgStarts:(n, y) => y ? 'Coin toss: you go first (no attack on turn 1).' : `Coin toss: ${n} goes first (no attack on turn 1).`,
@@ -455,7 +455,7 @@ stBtn:'Statistics', stTitle:'Statistics', stLocal:'Counts matches against the CP
   lgAtk:(a, k, dmg, kind, def, el) => `${a} used ${k}: ${dmg} damage${kind === 'x2' ? ` — double damage (${def} is weak to ${el})!` : kind === 'bw' ? ' (basic attack: no double)' : ''}`,
   lgKO:(m, n, y) => y ? `Your ${m} was defeated!` : `${n}'s ${m} was defeated!`,
   lgWin:(n, y) => `${n} defeated all opposing Elemons and won!`,
-  dblName:'Double Normal', dblFull:'Double Normal Energy', dblDesc:'Worth 2 Normal energies in a single card. Pays Normal or "any" costs. If discarded, both energies go together.',
+  dblName:'Double Normal', dblFull:'Double Normal Energy', dblDesc:'Worth 2 Normal energies in a single card. Pays Normal or "any" costs. Heal and retreat spend 1 energy at a time: the card becomes 1 Normal energy and stays in play.',
   promoteTitle:'Your active was defeated!', promoteAsk:'Who goes into battle? Its energy goes with it.', sendBattle:'To battle',
   draw:'Draw', stallText:'Both decks ran out and nobody could attack anymore. Whoever has more total HP in play wins.',
   discBtn:'Discard', discTitle:'Discard 2 cards', discAsk:'Choose 2 cards from your hand to discard. You draw 1 card from the deck. Once per turn.', discDo:'Discard and draw', discPick:n => `Chosen: ${n} of 2`,
@@ -555,7 +555,7 @@ stBtn:'Estadísticas', stTitle:'Estadísticas', stLocal:'Cuentan las partidas co
     '<b>UltraElemon:</b> único, evoluciona de cualquier Hiper y solo puede haber uno en juego. Tiene 4 ataques: uno básico y tres elementales pagados con energías de tipos distintos (2, 3 o 5 tipos), que hacen daño doble a todos. No tiene debilidad.',
     '<b>Ataques:</b> todo Elemon tiene 2 (el UltraElemon tiene 4). Las formas Base tienen un ataque básico (cualquier energía, nunca se duplica) y uno elemental. Las evoluciones solo tienen ataques elementales. <b>Solo los ataques elementales hacen daño doble.</b>',
     '<b>Energías:</b> cualquier Elemon puede recibir cualquier energía; el tipo solo importa para pagar el costo. La línea Normon paga todo con cualquier energía.',
-    '<b>Energía Normal Doble:</b> una carta que vale 2 energías Normales. Reemplaza la mitad de las cartas de energía Normal del mazo.',
+    '<b>Energía Normal Doble:</b> una carta que vale 2 energías Normales. Curar y retirarse gastan solo 1 energía a la vez (la carta se queda con 1). Reemplaza la mitad de las cartas de energía Normal del mazo; sin Normon en el mazo, la única energía Normal es la Doble.',
     'Quien empieza no puede atacar en el primer turno.'],
   lgSetup:'Preparación: cada jugador elige su Elemon activo y su banca.',
   lgStarts:(n, y) => y ? 'Sorteo: empiezas tú (sin ataque en el 1.er turno).' : `Sorteo: empieza ${n} (sin ataque en el 1.er turno).`,
@@ -566,7 +566,7 @@ stBtn:'Estadísticas', stTitle:'Estadísticas', stLocal:'Cuentan las partidas co
   lgAtk:(a, k, dmg, kind, def, el) => `${a} usó ${k}: ${dmg} de daño${kind === 'x2' ? ` — ¡daño doble (${def} es débil contra ${el})!` : kind === 'bw' ? ' (ataque básico: no se duplica)' : ''}`,
   lgKO:(m, n, y) => y ? `¡Tu ${m} fue derrotado!` : `¡${m} de ${n} fue derrotado!`,
   lgWin:(n, y) => y ? '¡Derrotaste a todos los Elemons del oponente y ganaste!' : `¡${n} derrotó a todos los Elemons del oponente y ganó!`,
-  dblName:'Normal Doble', dblFull:'Energía Normal Doble', dblDesc:'Vale 2 energías Normales en una sola carta. Paga costos de Normal o de "cualquiera". Si se descarta, las 2 energías se van juntas.',
+  dblName:'Normal Doble', dblFull:'Energía Normal Doble', dblDesc:'Vale 2 energías Normales en una sola carta. Paga costos de Normal o de "cualquiera". Curar y retirarse gastan 1 energía a la vez: la carta pasa a ser 1 energía Normal y sigue en juego.',
   promoteTitle:'¡Tu activo fue derrotado!', promoteAsk:'¿Quién va a la batalla? Sus energías van con él.', sendBattle:'A la batalla',
   draw:'Empate', stallText:'Los mazos se acabaron y nadie podía atacar. Gana quien tenga más vida total en juego.',
   discBtn:'Descartar', discTitle:'Descartar 2 cartas', discAsk:'Elige 2 cartas de la mano para descartar. Robas 1 carta del mazo. Una vez por turno.', discDo:'Descartar y robar', discPick:n => `Elegidas: ${n} de 2`,
@@ -979,7 +979,7 @@ function buildDeck(els) {
   els.forEach(el => { [5,3,2,1].forEach((n,s) => { for (let i = 0; i < n; i++) d.push(mkMon(el+s)); }); for (let i = 0; i < 11; i++) d.push(mkEn(el)); });
   ELS.filter(x => !els.includes(x)).forEach(x => d.push(mkEn(x)));
   const nrm = d.filter(c => c.k === 'en' && c.el === 'normal');
-  nrm.slice(0, Math.floor(nrm.length / 2)).forEach(c => c.x = 2);
+  nrm.slice(0, Math.max(1, Math.floor(nrm.length / 2))).forEach(c => c.x = 2);   // sem Normon: a única Normal do baralho é a Dupla
   d.push(mkMon('ultra'));
   return shuffle(d);
 }
@@ -1144,7 +1144,7 @@ function worstType(id, keys) {
   // a carta de energia que menos faz falta: a que, ao sair, deixa os ataques mais pagáveis
   const d = DEFS[id]; let best = keys[keys.length - 1], bv = -1;
   for (const t of new Set(keys)) {
-    const rest = keys.slice(); rest.splice(rest.lastIndexOf(t), 1);
+    const rest = keys.slice(); if (t === 'n2') rest[rest.lastIndexOf(t)] = 'normal'; else rest.splice(rest.lastIndexOf(t), 1);
     const R = U(rest);
     let sp = 0, pay = 0;
     for (const a of d.atks) { sp = Math.max(sp, specCount(R, a.cost)); if (canPay(R, a.cost)) pay = Math.max(pay, a.dmg); }
@@ -1153,13 +1153,20 @@ function worstType(id, keys) {
   }
   return best;
 }
+// gasta 1 energia simples do Elemon: a carta dupla perde só metade (vira 1 energia Normal) e fica em campo
+function spendEn(P, a, el) {
+  const k = a.en.map(eKey).lastIndexOf(el), c = a.en[k];
+  if (c.x === 2) { c.x = 1; return; }
+  P.disc.push(a.en.splice(k, 1)[0]);
+}
+const spendK = (arr, k) => { const i = arr.lastIndexOf(k); if (k === 'n2') arr[i] = 'normal'; else arr.splice(i, 1); };
 function retreat(pi, bi, el) {
   const P = G.P[pi], a = P.active, b = P.bench[bi];
   const keys = a.en.map(eKey);
   if (!keys.includes(el)) el = worstType(a.id, keys);
-  P.disc.push(a.en.splice(keys.lastIndexOf(el), 1)[0]);
+  spendEn(P, a, el);
   a.slot = b.slot; P.bench[bi] = a; P.active = b; G.retreated = true;
-  log('lgRet', {m:a.id}, {m:b.id}, {e:el}); snd('recua');
+  log('lgRet', {m:a.id}, {m:b.id}, {e:el === 'n2' ? 'normal' : el}); snd('recua');
 }
 /* Cura: 1 vez por turno, gasta 1 energia do elemento do ativo (Ultra: qualquer). Cura 10/20/30/40 (Base→Hiper) e 50 (Ultra). */
 const HEAL_V = [10, 20, 30, 40];
@@ -1175,10 +1182,10 @@ const canHeal = P => G.phase === 'play' && !G.healed && !!P.active && P.active.d
 function heal(pi, el) {
   const P = G.P[pi], a = P.active, keys = a.en.map(eKey), opts = healOpts(a.id, keys);
   if (!opts.includes(el)) { const w = opts.length > 1 ? worstType(a.id, keys) : opts[0]; el = opts.includes(w) ? w : opts[0]; }
-  P.disc.push(a.en.splice(keys.lastIndexOf(el), 1)[0]);
+  spendEn(P, a, el);
   const amt = Math.min(healAmt(a.id), a.dmg); a.dmg -= amt; G.healed = true;
   setFx({uid:a.uid, heal:amt});
-  log('lgHeal', {m:a.id}, amt, {e:el}); snd('cura'); achEv(pi, 'heal');
+  log('lgHeal', {m:a.id}, amt, {e:el === 'n2' ? 'normal' : el}); snd('cura'); achEv(pi, 'heal');
 }
 const canDiscard = P => G.phase === 'play' && G.turn > 1 && !G.discarded && P.deck.length > 0 && P.hand.length >= 2;
 function discard2(pi, u1, u2) {
@@ -1343,7 +1350,7 @@ function genPlans(S, pi, known, turn, mode, guess) {
       for (const ord of orders) {
         const B = cloneS(A), Q = B.P[pi], a2 = acts.slice();
         const doE = () => { sFind(Q, e[1]).en.push(e[0].el); if (known) Q.hand = Q.hand.filter(x => x.uid !== e[0].uid); a2.push({t:'energy', uid:e[0].uid, target:e[1]}); };
-        const doR = () => { if (!Q.active.en.length) return false; const w = worstType(Q.active.id, Q.active.en); Q.active.en.splice(Q.active.en.lastIndexOf(w), 1); const k = Q.bench.findIndex(m => m.uid === r); const b = Q.bench[k]; Q.bench[k] = Q.active; Q.active = b; a2.push({t:'retreat', uid:r}); return true; };
+        const doR = () => { if (!Q.active.en.length) return false; const w = worstType(Q.active.id, Q.active.en); spendK(Q.active.en, w); const k = Q.bench.findIndex(m => m.uid === r); const b = Q.bench[k]; Q.bench[k] = Q.active; Q.active = b; a2.push({t:'retreat', uid:r}); return true; };
         if (r && ord === 0) { if (!doR()) continue; if (e) doE(); }
         else { if (e) doE(); if (r && !doR()) continue; }
         const fin = (B, Q, a2) => {
@@ -1365,7 +1372,7 @@ function genPlans(S, pi, known, turn, mode, guess) {
           const ho = healOpts(Q.active.id, Q.active.en);
           if (ho.length) {
             const B2 = cloneS(B), Q2 = B2.P[pi], a3 = a2.slice(), hk = ho.length > 1 ? worstType(Q2.active.id, Q2.active.en) : ho[0];
-            Q2.active.en.splice(Q2.active.en.lastIndexOf(hk), 1); Q2.active.dmg = Math.max(0, Q2.active.dmg - healAmt(Q2.active.id));
+            spendK(Q2.active.en, hk); Q2.active.dmg = Math.max(0, Q2.active.dmg - healAmt(Q2.active.id));
             a3.push({t:'heal'}); fin(B2, Q2, a3);
           }
         }
@@ -1677,7 +1684,7 @@ function renderMenu() {
     <div class="pick"><h4>${T('langSnd')}</h4><div class="chips">${[['pt','Português'],['en','English'],['es','Español']].map(([k, n]) => `<button data-act="lang" data-k="${k}" class="chip g${OPT.lang === k ? ' on' : ''}">${n}</button>`).join('')}
       <button data-act="snd" class="chip g${SFX.on ? ' on' : ''}">${spk(SFX.on)} ${T(SFX.on ? 'sndOn' : 'sndOff')}</button></div></div>
     <p class="foot">${T('deckInfo')}${M.mode === 'pvp' ? T('passInfo') : ''}</p>
-    ${PARQUE ? `<p class="more"><b>${T('alsoPlay')} <a href="${PARQUE}" target="_blank" rel="noopener">Parque Itinerante</a></b></p>` : ''}</div>`;
+    ${PARQUE ? `<p class="more"><b>${T('alsoPlay')} <a href="${PARQUE}" target="_blank" rel="noopener">Parque Itinerante</a></b></p>` : ''}<p class="more" style="opacity:.45;font-size:11px">versão 19/12 · 13:45 · GitHub</p></div>`;
 }
 
 /* ---------- Folhas (detalhes) ---------- */
